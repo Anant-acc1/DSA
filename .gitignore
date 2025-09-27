@@ -146,4 +146,5 @@ vendor/
 
 # OS specific
 Thumbs.db
-Desktop.ini
+Desktop.ini# Compiled binaries
+bubble_sort
