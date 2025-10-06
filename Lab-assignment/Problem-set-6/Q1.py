@@ -125,7 +125,7 @@ if __name__ == "__main__":
     # Create the management system
     sms = Student_Management_System()
 
-    # Insert students
+    # Insert studentsz
     sms.insert(1, "Alice", 3.5, "BSc", 2, 1, ["Math", "Physics"])
     sms.insert(2, "Bob", 3.8, "BSc", 3, 2, ["Chemistry", "Biology"])
 
