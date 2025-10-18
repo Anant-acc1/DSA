@@ -2,13 +2,13 @@ class MinHeap:
     def __init__(self):
         self.heap = []
 
-    def upheap(self, index):
+    def up_heap(self, index):
         parent = (index - 1) // 2
         if parent >= 0 and self.heap[parent] > self.heap[index]:
             self.heap[parent], self.heap[index] = self.heap[index], self.heap[parent]
-            self.upheap(parent)
+            self.up_heap(parent)
 
-    def downheap(self, index):
+    def down_heap(self, index):
         lc = index * 2 + 1
         rc = index * 2 + 2
         min_index = index
@@ -18,11 +18,11 @@ class MinHeap:
             min_index = rc
         if min_index != index:
             self.heap[index], self.heap[min_index] = self.heap[min_index], self.heap[index]
-            self.downheap(min_index)
+            self.down_heap(min_index)
 
     def insert(self, key):
         self.heap.append(key)
-        self.upheap(len(self.heap) - 1)
+        self.up_heap(len(self.heap) - 1)
         return
 
     def removeMin(self):
@@ -30,14 +30,14 @@ class MinHeap:
             return None
         self.heap[0], self.heap[-1] = self.heap[-1], self.heap[0]
         min_val = self.heap.pop()
-        self.downheap(0)
+        self.down_heap(0)
         return min_val
 
     def heapify(self, array):
         n = len(array)
         index = (n - 1) // 2
         for i in range(index, -1, -1):
-            self.downheap(i)
+            self.down_heap(i)
 
     def show(self):
         print(self.heap)
