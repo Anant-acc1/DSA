@@ -11,9 +11,6 @@ This repository uses a **branch-based approach** for organizing code by programm
 - `python` - Python implementations
 - `cpp` - C++ implementations  
 - `rust` - Rust implementations
-- `java` - Java implementations
-- `javascript` - JavaScript implementations
-- `go` - Go implementations
 
 ### Branch Naming Convention
 
@@ -84,8 +81,10 @@ This repository uses a **branch-based approach** for organizing code by programm
 - **Python** - Focus on readability and algorithmic clarity
 - **C++** - Performance-optimized implementations
 - **Rust** - Memory-safe systems programming approach
+
+To be added:
 - **Java** - Object-oriented implementations
 - **JavaScript** - Web-friendly algorithms
 - **Go** - Concurrent and efficient implementations
 
-Happy coding! 🚀
+Happy coding!
