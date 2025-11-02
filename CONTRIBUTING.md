@@ -75,38 +75,6 @@ Follow this standard structure in each language branch:
   - Space complexity: O(?)
   - Example usage
 
-#### Language-Specific Standards
-
-**Python:**
-- Follow PEP 8 style guide
-- Use type hints where appropriate
-- Include docstrings with complexity analysis
-
-**C++:**
-- Follow Google C++ Style Guide
-- Use meaningful variable names
-- Include header comments with complexity
-
-**Rust:**
-- Follow Rust naming conventions
-- Use proper error handling
-- Include documentation comments (`///`)
-
-**Java:**
-- Follow Oracle Java Code Conventions
-- Use proper JavaDoc comments
-- Implement proper exception handling
-
-**JavaScript:**
-- Follow Airbnb JavaScript Style Guide
-- Use JSDoc for documentation
-- Include example usage
-
-**Go:**
-- Follow Go Code Review Comments
-- Use proper Go doc comments
-- Follow Go naming conventions
-
 ### 4. Testing
 
 - Add test cases for your implementations
