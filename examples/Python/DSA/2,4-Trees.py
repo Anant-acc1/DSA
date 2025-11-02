@@ -75,7 +75,7 @@ class TFT:
         inserted = False
         for i, key in enumerate(node.data):
             if value < key:
-                node.data.insert(i, value)
+                node.data.insert_fn(i, value)
                 # maintain children invariant: when inserting a key at index i,
                 # we should insert a placeholder child at i as well (None)
                 if node.children:
@@ -159,7 +159,7 @@ class TFT:
 
         # replace the child at idx with left, and insert right at idx+1
         parent.children[idx] = left
-        parent.children.insert(idx+1, right)
+        parent.children.insert_fn(idx + 1, right)
         left.parent = parent
         right.parent = parent
 
@@ -168,7 +168,7 @@ class TFT:
         inserted = False
         for i, key in enumerate(parent.data):
             if promoted < key:
-                parent.data.insert(i, promoted)
+                parent.data.insert_fn(i, promoted)
                 inserted = True
                 break
         if not inserted:
