@@ -34,6 +34,9 @@ def shortest_path(graph, start, end):
     while current:
         path.append(current)
         current = parent[current]
+        if current == start:
+            path.append(current)
+            break
     return path[::-1]
 
 graph = {
@@ -42,7 +45,8 @@ graph = {
     'C': ['A', 'F'],
     'D': ['B'],
     'E': ['B', 'F'],
-    'F': ['C', 'E']
+    'F': ['C', 'E', 'G'],
+    'G': ['F']
 }
 start = 'A'
 
@@ -51,6 +55,6 @@ for i, layer in enumerate(layers):
     print(f"L{i}: {', '.join(layer)}")
 print(f"Distances: {dist}")
 print(f"Parent: {parent}")
-end = 'F'
+end = 'C'
 path = shortest_path(graph, start, end)
 print(f"Shortest path from {start} to {end}: {' -> '.join(path)}")
