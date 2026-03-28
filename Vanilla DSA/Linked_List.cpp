@@ -115,16 +115,6 @@ public:
         clear();
     }
 
-    void clear() {
-        Lst_Node<T>* current = head;
-        while (current) {
-            Lst_Node<T>* next = current->next;
-            delete current;
-            current = next;
-        }
-        head = tail = nullptr;
-    }
-
     void insert_head(const T& data) {
         auto* new_node = new Lst_Node<T>(data);
         if (!head) {

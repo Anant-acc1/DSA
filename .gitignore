@@ -66,6 +66,7 @@ venv.bak/
 *.dylib
 CMakeFiles/
 CMakeCache.txt
+CMakeLists.txt
 cmake_install.cmake
 Makefile
 *.cmake
