@@ -1,5 +1,5 @@
 #include <iostream>
-#include "Lab-assignments/Assignment-1/Q-1.cpp"
+#include "Lab-assignments/Assignment-1/Q-1.hpp"
 #include <vector>
 #include <string>
 #include <cmath>
