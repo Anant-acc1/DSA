@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 #include <string>
 #include <random>
@@ -12,8 +14,14 @@ public:
     std::string country;
     float time;
 
+    Contestant() : name(""), chest_number(0), country(""), time(0.0f) {}
+
+    Contestant(const std::string& n, int cn, const std::string& c, float t = 0.0f)
+        : name(n), chest_number(cn), country(c), time(t) {}
+
     void print() const {
-        std::cout << "Name: " << name << ", Chest number: " << chest_number << ", Country: " << country <<", Time: " << time << "\n";
+        std::cout << "Name: " << name << ", Chest number: " << chest_number
+                  << ", Country: " << country << ", Time: " << time << "\n";
     }
 };
 
@@ -35,13 +43,17 @@ class DLL {
 public:
     DLL_Node* head;
     DLL_Node* tail;
+
     DLL() : head(nullptr), tail(nullptr) {}
 
     ~DLL() {
         clear();
     }
 
-    void clear() {
+    DLL(const DLL&) = delete;
+    DLL& operator=(const DLL&) = delete;
+
+    void clear() noexcept {
         DLL_Node* current = head;
         while (current) {
             DLL_Node* next = current->next;
@@ -62,7 +74,7 @@ public:
         }
     }
 
-    void sort_by_time() const {
+    void sort_by_time() noexcept {
         if (!head || !head->next) {
             return;
         }
@@ -80,14 +92,13 @@ public:
         }
     }
 
-    // Changed: return copies of top performers to avoid dangling pointers
     [[nodiscard]] std::vector<Contestant> get_top_performers(int M) const {
         std::vector<Contestant> top;
         const DLL_Node* current = head;
 
         int i = 0;
         while (i < M && current) {
-            top.push_back(*current->contestant); // copy
+            top.push_back(*current->contestant);
             current = current->next;
             i++;
         }
@@ -96,20 +107,21 @@ public:
     }
 };
 
-// Changed: make function static to avoid multiple definition when included
-static std::vector<Contestant> simulate(std::vector<Contestant> contestants, int N, int M) {
+inline std::vector<Contestant> simulate(std::vector<Contestant> contestants, int N, int M) {
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_real_distribution<float> dis(9.0f, 12.0f);
 
-    for (auto &c : contestants) {
+    for (auto& c : contestants) {
         float random_time = dis(gen);
         c.time = std::round(random_time * 100.0f) / 100.0f;
     }
 
     if (contestants.size() <= static_cast<size_t>(N)) {
         DLL heat;
-        for (const auto &c : contestants) heat.append(c);
+        for (const auto& c : contestants) {
+            heat.append(c);
+        }
         heat.sort_by_time();
         return heat.get_top_performers(3);
     }
@@ -118,7 +130,9 @@ static std::vector<Contestant> simulate(std::vector<Contestant> contestants, int
     for (size_t i = 0; i < contestants.size(); i += N) {
         size_t end = std::min(i + N, contestants.size());
         DLL heat;
-        for (size_t j = i; j < end; ++j) heat.append(contestants[j]);
+        for (size_t j = i; j < end; ++j) {
+            heat.append(contestants[j]);
+        }
         heat.sort_by_time();
 
         int take = std::min(M, static_cast<int>(end - i));
@@ -128,3 +142,4 @@ static std::vector<Contestant> simulate(std::vector<Contestant> contestants, int
 
     return simulate(std::move(next_round_contestants), N, M);
 }
+
