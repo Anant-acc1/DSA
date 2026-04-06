@@ -1,9 +1,11 @@
 #include <iostream>
-#include "Vanilla DSA/Stack.cpp"
-#include "Vanilla DSA/Queue.cpp"
-#include "Vanilla DSA/Priority_Queue.cpp"
-#include "Vanilla DSA/Linked_List.cpp"
-#include "Vanilla DSA/Binary_Tree.cpp"
+#include <string>
+
+#include "Vanilla DSA/Stack.hpp"
+#include "Vanilla DSA/Queue.hpp"
+#include "Vanilla DSA/Priority_Queue.hpp"
+#include "Vanilla DSA/Linked_List.hpp"
+#include "Vanilla DSA/Binary_Tree.hpp"
 
 int main() {
     // Stack test
@@ -80,13 +82,12 @@ int main() {
     bt.insert(2);
     bt.insert(4);
     std::cout << "BT inorder: ";
-    auto inorder = bt.inorder(bt.get_root());
+    auto inorder = bt.inorder();
     for (auto v : inorder) std::cout << v << " ";
     std::cout << std::endl;
-    std::cout << "BT remove 3" << std::endl;
-    bt.remove(3);
+    std::cout << "BT remove 3: " << bt.remove(3) << std::endl;
     std::cout << "BT inorder after remove: ";
-    inorder = bt.inorder(bt.get_root());
+    inorder = bt.inorder();
     for (auto v : inorder) std::cout << v << " ";
     std::cout << std::endl;
     bt.clear();
